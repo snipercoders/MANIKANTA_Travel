@@ -299,7 +299,7 @@ export default function ReviewSection() {
               onClick={fetchReviews}
               className="bg-white border-2 border-gray-500 text-gray-500 hover:bg-gray-50 px-6 py-3 rounded-lg font-semibold transition-all duration-300"
             >
-              ðŸ”„ Load More Reviews
+              🔄 Load More Reviews
             </button>
           </div>
         </>

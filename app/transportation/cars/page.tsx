@@ -783,7 +783,7 @@ export default function CarsPage() {
                             <div className="text-gray-600 text-[10px] sm:text-xs">{vehicle.seats} seats â€¢ {vehicle.ac ? 'AC' : 'Non-AC'}</div>
                           </div>
                           <div className="text-right mt-0.5 sm:mt-0">
-                            <div className="text-sm sm:text-base font-bold text-black">â‚¹{formatPrice(total)}</div>
+                            <div className="text-sm sm:text-base font-bold text-black">₹{formatPrice(total)}</div>
                             <div className="text-[10px] sm:text-xs text-gray-500">estimated</div>
                           </div>
                         </div>
@@ -910,7 +910,7 @@ export default function CarsPage() {
                
                 <div>
                   <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1">
-                    Max Price per KM: â‚¹{((maxPrice / 100) * 30).toFixed(0)}
+                    Max Price per KM: ₹{((maxPrice / 100) * 30).toFixed(0)}
                   </label>
                   <input
                     type="range"
@@ -921,8 +921,8 @@ export default function CarsPage() {
                     className="w-full accent-black"
                   />
                   <div className="flex justify-between text-xs text-gray-500 mt-0.5">
-                    <span>â‚¹6</span>
-                    <span>â‚¹30</span>
+                    <span>₹6</span>
+                    <span>₹30</span>
                   </div>
                 </div>
               </div>
@@ -1025,14 +1025,14 @@ export default function CarsPage() {
                         </span>
                         {vehicle.ac && (
                           <span className="flex items-center gap-0.5 px-1 py-0.5 bg-gray-100 text-gray-700 text-[10px] sm:text-xs font-medium rounded">
-                            <span className="text-[10px] sm:text-xs">â„ï¸</span>
+                            <span className="text-[10px] sm:text-xs">❄️</span>
                             AC
                           </span>
                         )}
                       </div>
                     </div>
                     <div className="text-left sm:text-right mt-0.5 sm:mt-0">
-                      <div className="text-base sm:text-lg md:text-xl font-bold text-black">â‚¹{vehicle.perKmWithTax}</div>
+                      <div className="text-base sm:text-lg md:text-xl font-bold text-black">₹{vehicle.perKmWithTax}</div>
                       <div className="text-[10px] sm:text-xs text-gray-500">per km</div>
                     </div>
                   </div>
@@ -1076,20 +1076,20 @@ export default function CarsPage() {
                           )}
                           <div className="flex justify-between text-[10px] sm:text-xs">
                             <span className="text-gray-600">Base Fare:</span>
-                            <span className="font-medium">â‚¹{formatPrice(baseFare)}</span>
+                            <span className="font-medium">₹{formatPrice(baseFare)}</span>
                           </div>
                           <div className="flex justify-between text-[10px] sm:text-xs">
                             <span className="text-gray-600">Driver Allowance:</span>
-                            <span className="font-medium">â‚¹{formatPrice(numberOfDays * DRIVER_BATA_PER_DAY)}</span>
+                            <span className="font-medium">₹{formatPrice(numberOfDays * DRIVER_BATA_PER_DAY)}</span>
                           </div>
                           <div className="flex justify-between text-[10px] sm:text-xs">
                             <span className="text-gray-600">GST ({GST_PERCENTAGE}%):</span>
-                            <span className="font-medium">â‚¹{formatPrice(gst)}</span>
+                            <span className="font-medium">₹{formatPrice(gst)}</span>
                           </div>
                           <div className="border-t pt-1 mt-1">
                             <div className="flex justify-between font-bold">
                               <span className="text-gray-900 text-xs sm:text-sm">Total Estimated:</span>
-                              <span className="text-sm sm:text-base text-black">â‚¹{formatPrice(total)}</span>
+                              <span className="text-sm sm:text-base text-black">₹{formatPrice(total)}</span>
                             </div>
                             {minimumApplied && (
                               <div className="text-[10px] sm:text-xs text-gray-600 mt-0.5">
@@ -1257,7 +1257,7 @@ export default function CarsPage() {
                   <h4 className="font-bold text-gray-900 text-xs sm:text-sm mb-0.5 truncate">{quoteDetails.vehicle.name}</h4>
                   <div className="flex justify-between text-[10px] sm:text-xs">
                     <span className="text-gray-600">{quoteDetails.vehicle.seats} Seats â€¢ {quoteDetails.vehicle.category}</span>
-                    <span className="text-black font-semibold">â‚¹{quoteDetails.vehicle.perKmWithTax}/km</span>
+                    <span className="text-black font-semibold">₹{quoteDetails.vehicle.perKmWithTax}/km</span>
                   </div>
                 </div>
               )}
@@ -1328,7 +1328,7 @@ export default function CarsPage() {
                   <div className="flex justify-between items-center mb-1">
                     <span className="text-gray-700 font-medium text-xs sm:text-sm">Estimated Cost:</span>
                     <span className="text-base sm:text-lg font-bold text-black">
-                      {quoteDetails.passengers ? `â‚¹${formatPrice(Math.round(quotePrice.total))}` : 'Enter passenger count'}
+                      {quoteDetails.passengers ? `₹${formatPrice(Math.round(quotePrice.total))}` : 'Enter passenger count'}
                     </span>
                   </div>
                   {quotePrice.minimumApplied && (
@@ -1399,7 +1399,7 @@ export default function CarsPage() {
                     </div>
                   </div>
                   <div className="mt-0.5 sm:mt-0">
-                    <span className="text-black font-bold text-xs sm:text-sm">â‚¹{exactQuote.details.vehicle.perKmWithTax}/km</span>
+                    <span className="text-black font-bold text-xs sm:text-sm">₹{exactQuote.details.vehicle.perKmWithTax}/km</span>
                   </div>
                 </div>
               </div>
@@ -1453,20 +1453,20 @@ export default function CarsPage() {
                 <div className="space-y-0.5 text-[10px] sm:text-xs">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Base Fare:</span>
-                    <span className="font-medium">â‚¹{formatPrice(exactQuote.breakdown.baseFare)}</span>
+                    <span className="font-medium">₹{formatPrice(exactQuote.breakdown.baseFare)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Driver Allowance:</span>
-                    <span className="font-medium">â‚¹{formatPrice(exactQuote.breakdown.driverAllowance)}</span>
+                    <span className="font-medium">₹{formatPrice(exactQuote.breakdown.driverAllowance)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">GST ({GST_PERCENTAGE}%):</span>
-                    <span className="font-medium">â‚¹{formatPrice(exactQuote.breakdown.gst)}</span>
+                    <span className="font-medium">₹{formatPrice(exactQuote.breakdown.gst)}</span>
                   </div>
                   <div className="border-t border-gray-200 pt-0.5 mt-0.5">
                     <div className="flex justify-between items-center">
                       <span className="text-gray-900 font-bold text-xs sm:text-sm">Total Price:</span>
-                      <span className="text-sm sm:text-base font-bold text-black">â‚¹{formatPrice(exactQuote.price)}</span>
+                      <span className="text-sm sm:text-base font-bold text-black">₹{formatPrice(exactQuote.price)}</span>
                     </div>
                   </div>
                 </div>
@@ -1510,7 +1510,7 @@ export default function CarsPage() {
                     Close
                   </button>
                   <a
-                    href={`https://wa.me/919591762419?text=Hi! I want to book the ${encodeURIComponent(exactQuote.details.vehicle.name)} for ${exactQuote.details.passengers} passengers from ${encodeURIComponent(from)} to ${encodeURIComponent(to)} for ${exactQuote.details.days} days. Actual Distance: ${exactQuote.details.actualDistance} km. Total: â‚¹${formatPrice(exactQuote.price)}`}
+                    href={`https://wa.me/919591762419?text=Hi! I want to book the ${encodeURIComponent(exactQuote.details.vehicle.name)} for ${exactQuote.details.passengers} passengers from ${encodeURIComponent(from)} to ${encodeURIComponent(to)} for ${exactQuote.details.days} days. Actual Distance: ${exactQuote.details.actualDistance} km. Total: ₹${formatPrice(exactQuote.price)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 bg-black text-white py-1.5 rounded font-bold hover:bg-gray-800 text-center flex items-center justify-center gap-1 text-xs"
@@ -1610,7 +1610,7 @@ export default function CarsPage() {
                   <div className="flex justify-between items-center">
                     <span className="text-gray-700 font-medium text-sm">Estimated Cost Range:</span>
                     <div className="text-right">
-                      <div className="text-base sm:text-lg font-bold text-black">â‚¹15,000 - â‚¹85,000</div>
+                      <div className="text-base sm:text-lg font-bold text-black">₹15,000 - ₹85,000</div>
                       <div className="text-xs text-gray-600">Final quote in 2 hours</div>
                     </div>
                   </div>

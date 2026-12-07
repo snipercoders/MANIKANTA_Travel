@@ -422,7 +422,7 @@ export function VehiclePage({ vehicleType = 'cars' }: VehiclePageProps) {
                         {Object.entries(statePermits[permitRequired as keyof typeof statePermits].vehicles).map(([key, value]) => (
                           <div key={key} className="bg-black/30 p-2 rounded">
                             <p className="text-xs md:text-sm font-medium text-gray-100 capitalize">{key.replace(/([A-Z])/g, ' $1')}:</p>
-                            <p className="text-sm md:text-base font-bold text-white">â‚¹{value}</p>
+                            <p className="text-sm md:text-base font-bold text-white">₹{value}</p>
                           </div>
                         ))}
                       </div>
@@ -472,21 +472,21 @@ export function VehiclePage({ vehicleType = 'cars' }: VehiclePageProps) {
               </div>
               <div className="bg-gray-50 p-4 rounded-lg md:rounded-xl border border-gray-100">
                 <p className="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">Driver Allowance</p>
-                <p className="text-xl md:text-2xl font-bold text-gray-700">â‚¹{DRIVER_BATA_PER_DAY}/day</p>
+                <p className="text-xl md:text-2xl font-bold text-gray-700">₹{DRIVER_BATA_PER_DAY}/day</p>
                 <p className="text-xs text-gray-500 mt-1 md:mt-2">
-                  Total: â‚¹{formatPrice(driverBataTotal)} for {numberOfDays} day{numberOfDays > 1 ? 's' : ''}
+                  Total: ₹{formatPrice(driverBataTotal)} for {numberOfDays} day{numberOfDays > 1 ? 's' : ''}
                 </p>
               </div>
               <div className="bg-gray-50 p-4 rounded-lg md:rounded-xl border border-gray-100">
                 <p className="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">Driver Duty Hours</p>
                 <p className="text-xl md:text-2xl font-bold text-gray-700">6 AM - 9 PM</p>
                 <p className="text-xs text-gray-500 mt-1 md:mt-2">
-                  Extra hours: +â‚¹{DRIVER_BATA_PER_DAY} per driver
+                  Extra hours: +₹{DRIVER_BATA_PER_DAY} per driver
                 </p>
               </div>
               <div className="bg-gray-50 p-4 rounded-lg md:rounded-xl border border-gray-100">
                 <p className="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">Night Charges</p>
-                <p className="text-xl md:text-2xl font-bold text-gray-700">â‚¹500/night</p>
+                <p className="text-xl md:text-2xl font-bold text-gray-700">₹500/night</p>
                 <p className="text-xs text-gray-500 mt-1 md:mt-2">
                   Applicable if driver stays overnight
                 </p>
@@ -550,11 +550,11 @@ export function VehiclePage({ vehicleType = 'cars' }: VehiclePageProps) {
                   <div className="space-y-2 text-sm mb-4 md:mb-5">
                     <div className="flex justify-between items-center">
                       <span className="text-gray-600">Rate (Excl. Tax):</span>
-                      <span className="font-semibold text-gray-800">â‚¹{v.perKm}/km</span>
+                      <span className="font-semibold text-gray-800">₹{v.perKm}/km</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-gray-600">Rate (Incl. Tax):</span>
-                      <span className="font-bold text-gray-700 text-base md:text-lg">â‚¹{v.perKmWithTax}/km</span>
+                      <span className="font-bold text-gray-700 text-base md:text-lg">₹{v.perKmWithTax}/km</span>
                     </div>
                     {v.features && (
                       <div className="flex flex-wrap gap-1 mt-3">
@@ -584,7 +584,7 @@ export function VehiclePage({ vehicleType = 'cars' }: VehiclePageProps) {
                       <div className="space-y-3 md:space-y-4">
                         <div className="text-center pb-3 border-b border-gray-100">
                           <p className="text-xs text-gray-600 mb-1">Base Fare (Incl. Tax)</p>
-                          <p className="text-lg md:text-xl font-bold text-gray-800">â‚¹{formatPrice(baseIncl)}</p>
+                          <p className="text-lg md:text-xl font-bold text-gray-800">₹{formatPrice(baseIncl)}</p>
                           <p className="text-xs text-gray-500">for {kmToCharge} KM</p>
                         </div>
                         
@@ -593,7 +593,7 @@ export function VehiclePage({ vehicleType = 'cars' }: VehiclePageProps) {
                             <p className="text-xs text-gray-600 mb-1">
                               State Permit ({getStateName(permitRequired)})
                             </p>
-                            <p className="text-base md:text-lg font-bold text-gray-700">â‚¹{formatPrice(permitCharge)}</p>
+                            <p className="text-base md:text-lg font-bold text-gray-700">₹{formatPrice(permitCharge)}</p>
                           </div>
                         )}
                         
@@ -601,12 +601,12 @@ export function VehiclePage({ vehicleType = 'cars' }: VehiclePageProps) {
                           <p className="text-xs text-gray-600 mb-1">
                             Driver Allowance ({numberOfDays} day{numberOfDays > 1 ? 's' : ''})
                           </p>
-                          <p className="text-base md:text-lg font-bold text-gray-700">â‚¹{formatPrice(driverBataTotal)}</p>
+                          <p className="text-base md:text-lg font-bold text-gray-700">₹{formatPrice(driverBataTotal)}</p>
                         </div>
                         
                         <div className="text-center pt-2">
                           <p className="text-xs text-gray-600 mb-1">Total Estimated Cost</p>
-                          <p className="text-2xl md:text-3xl font-extrabold text-gray-700">â‚¹{formatPrice(totalIncl)}</p>
+                          <p className="text-2xl md:text-3xl font-extrabold text-gray-700">₹{formatPrice(totalIncl)}</p>
                           <p className="text-xs text-gray-500 mt-1">(Including all charges)</p>
                         </div>
                         

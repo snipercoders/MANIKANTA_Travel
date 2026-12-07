@@ -131,7 +131,7 @@ export default function TermsConditions() {
               <div className="bg-gray-50 p-4 rounded-xl">
                 <h4 className="font-bold text-black mb-2">Extra Waiting Charges</h4>
                 <p className="text-black">
-                  â‚¹100 per hour after free waiting time. Applicable for all vehicle types.
+                  ₹100 per hour after free waiting time. Applicable for all vehicle types.
                 </p>
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function TermsConditions() {
                     <MapPin className="h-5 w-5 text-gray-700 mt-1" />
                     <div>
                       <h4 className="font-bold text-black mb-1">Vehicle Care</h4>
-                      <p className="text-gray-700 text-sm">Keep vehicle clean â€“ â‚¹500 cleaning charge if found excessively dirty</p>
+                      <p className="text-gray-700 text-sm">Keep vehicle clean â€“ ₹500 cleaning charge if found excessively dirty</p>
                     </div>
                   </div>
                   

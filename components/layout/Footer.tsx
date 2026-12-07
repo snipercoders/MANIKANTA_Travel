@@ -77,8 +77,8 @@ export default function Footer() {
                 <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-white flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs sm:text-sm text-gray-400">Email</p>
-                  <a href="mailto:support@manikantatravels.com" className="text-white hover:text-gray-300 transition text-xs sm:text-sm break-all">
-                    support@manikantatravels.com
+                  <a href="mailto:chandan.govindraj76@gmail.com" className="text-white hover:text-gray-300 transition text-xs sm:text-sm break-all">
+                    chandan.govindraj76@gmail.com
                   </a>
                 </div>
               </li>

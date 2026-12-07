@@ -111,7 +111,7 @@ export default function SearchResults({ results, searchQuery }: SearchResultsPro
                 {item.price && (
                   <div className="flex items-center justify-between">
                     <div className="text-lg font-bold text-black">
-                      â‚¹{item.price.toLocaleString()}
+                      ₹{item.price.toLocaleString()}
                       <span className="text-sm text-gray-500 font-normal"> / person</span>
                     </div>
                   </div>

@@ -112,7 +112,7 @@ export default function PackageModal({ package: pkg, onClose }: PackageModalProp
               {pkg.price > 0 ? (
                 <>
                   <div className="text-3xl font-bold text-gray-700">
-                    â‚¹{pkg.price.toLocaleString('en-IN')}
+                    ₹{pkg.price.toLocaleString('en-IN')}
                   </div>
                   <p className="text-sm text-gray-500">per person</p>
                 </>

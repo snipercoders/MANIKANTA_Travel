@@ -1,298 +1,180 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Star, MapPin, Clock, Users, Car, Award, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
 const packages = [
   {
-    title: "Bangalore to Coorg Tour",
-    price: "â‚¹12,999",
-    duration: "3 Days",
-    passengers: "6-8 Persons",
-    vehicle: "Innova Crysta",
-    locations: ["Bangalore", "Madikeri", "Abbey Falls", "Talakaveri"],
-    imgUrl: "https://res.cloudinary.com/dzoxwk1jc/image/upload/v1765891189/licensed-image_imwjve.jpg",
-    description: "Explore Scotland of India with comfortable stay and sightseeing in Coorg",
+    title: 'Bangalore to Coorg Tour',
+    price: '₹12,999',
+    duration: '3 Days',
+    passengers: '6-8 Persons',
+    vehicle: 'Innova Crysta',
+    locations: ['Bangalore', 'Madikeri', 'Abbey Falls', 'Talakaveri'],
+    imgUrl: 'https://res.cloudinary.com/dzoxwk1jc/image/upload/v1765891189/licensed-image_imwjve.jpg',
+    description: 'Explore Scotland of India with comfortable stay and sightseeing in Coorg',
     rating: 4.8,
-    features: ["Breakfast Included", "Hotel Stay", "Driver Allowance"],
-    bestseller: true
+    features: ['Breakfast Included', 'Hotel Stay', 'Driver Allowance'],
   },
   {
-    title: "South India Temple Tour",
-    price: "â‚¹24,999",
-    duration: "7 Days",
-    passengers: "12 Persons",
-    vehicle: "Tempo Traveller",
-    locations: ["Chennai", "Tirupati", "Pondicherry", "Mahabalipuram"],
-    imgUrl: "https://res.cloudinary.com/dzoxwk1jc/image/upload/v1765891271/licensed-image_hmjx09.jpg",
-    description: "Spiritual journey covering major temples of South India including Tirupati and Chennai",
+    title: 'South India Temple Tour',
+    price: '₹24,999',
+    duration: '7 Days',
+    passengers: '12 Persons',
+    vehicle: 'Tempo Traveller',
+    locations: ['Chennai', 'Tirupati', 'Pondicherry', 'Mahabalipuram'],
+    imgUrl: 'https://res.cloudinary.com/dzoxwk1jc/image/upload/v1765891271/licensed-image_hmjx09.jpg',
+    description: 'Spiritual journey covering major temples of South India including Tirupati and Chennai',
     rating: 4.9,
-    features: ["Temple Guide", "AC Vehicle", "Veg Meals"],
-    bestseller: true
+    features: ['Temple Guide', 'AC Vehicle', 'Veg Meals'],
   },
   {
-    title: "Mysuru-Ooty Luxury Trip",
-    price: "â‚¹18,499",
-    duration: "4 Days",
-    passengers: "4-6 Persons",
-    vehicle: "Toyota Fortuner",
-    locations: ["Mysore Palace", "Ooty Lake", "Botanical Garden", "Tea Estates"],
-    imgUrl: "https://res.cloudinary.com/dzoxwk1jc/image/upload/v1765891406/hebbe-falls_ejnwzi.jpg",
-    description: "Royal palaces to hill stations - premium comfort package from Mysore to Ooty",
+    title: 'Mysuru-Ooty Luxury Trip',
+    price: '₹18,499',
+    duration: '4 Days',
+    passengers: '4-6 Persons',
+    vehicle: 'Toyota Fortuner',
+    locations: ['Mysore Palace', 'Ooty Lake', 'Botanical Garden', 'Tea Estates'],
+    imgUrl: 'https://res.cloudinary.com/dzoxwk1jc/image/upload/v1765891406/hebbe-falls_ejnwzi.jpg',
+    description: 'Royal palaces to hill stations - premium comfort package from Mysore to Ooty',
     rating: 4.7,
-    features: ["Luxury Stay", "Sightseeing", "All Meals"],
-    bestseller: true
+    features: ['Luxury Stay', 'Sightseeing', 'All Meals'],
+  },
+  {
+    title: 'Sabarimala Pilgrimage Tour',
+    price: 'Contact for price',
+    duration: '2 Days / 1 Night',
+    passengers: 'Pilgrimage Group',
+    vehicle: 'Tempo Traveller',
+    locations: ['Pamba', 'Sabarimala Temple'],
+    imgUrl: '/images/hero/Sabarimala.jpg',
+    description: 'A peaceful pilgrimage to Lord Ayyappa’s sacred hill shrine in Kerala',
+    rating: 4.9,
+    features: ['Temple Visit', 'Pamba River', 'Pilgrimage Tour'],
   },
 ];
 
 export default function BestSellersSection() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
   const [imageErrors, setImageErrors] = useState<boolean[]>(new Array(packages.length).fill(false));
 
+  useEffect(() => {
+    const slider = sliderRef.current;
+    if (!slider || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const interval = window.setInterval(() => {
+      if (slider.matches(':hover') || slider.contains(document.activeElement)) return;
+      const card = slider.querySelector<HTMLElement>('[data-package-card]');
+      const step = (card?.offsetWidth ?? slider.clientWidth) + 24;
+      const atStart = slider.scrollLeft <= 8;
+      if (atStart) {
+        slider.scrollLeft = slider.scrollWidth - slider.clientWidth;
+      } else {
+        slider.scrollTo({ left: Math.max(0, slider.scrollLeft - step), behavior: 'smooth' });
+      }
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const moveSlider = (direction: -1 | 1) => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+    const card = slider.querySelector<HTMLElement>('[data-package-card]');
+    slider.scrollBy({ left: direction * ((card?.offsetWidth ?? slider.clientWidth) + 24), behavior: 'smooth' });
+  };
+
   const handleImageError = (index: number) => {
-    setImageErrors(prev => {
-      const newErrors = [...prev];
-      newErrors[index] = true;
-      return newErrors;
-    });
-  };
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === packages.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? packages.length - 1 : prev - 1));
-  };
-
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
+    setImageErrors((previous) => previous.map((failed, itemIndex) => itemIndex === index ? true : failed));
   };
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-7xl mx-auto">
-        {/* Header - Black & White */}
+    <section className="overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16 lg:mb-20"
+          className="mb-10 text-center sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 bg-black text-white px-4 py-2 rounded-full font-semibold text-xs sm:text-sm mb-4">
-            <Award className="h-4 w-4 fill-current" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-semibold text-white sm:text-sm">
+            <Award className="h-4 w-4" />
             BEST SELLERS
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-black mb-4 lg:mb-6">
-            Most Popular <span className="text-black">Tour Packages</span>
+          <h2 className="mb-4 text-3xl font-bold text-black sm:text-4xl lg:text-5xl xl:text-6xl">
+            Most Popular <span>Tour Packages</span>
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="mx-auto max-w-3xl text-base text-gray-600 sm:text-lg lg:text-xl">
             Book our most-loved tour packages for an unforgettable journey across <strong className="text-black">South India</strong>.
           </p>
         </motion.div>
 
-        {/* Mobile Carousel */}
-        <div className="lg:hidden relative mb-12">
-          <div className="relative h-[550px] rounded-3xl overflow-hidden">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -100 }}
-              transition={{ duration: 0.5 }}
-              className="absolute inset-0"
+        <div className="mb-4 flex justify-end gap-2 sm:mb-5">
+          <button type="button" onClick={() => moveSlider(-1)} aria-label="Show previous tour packages" className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-black shadow-sm transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={() => moveSlider(1)} aria-label="Show next tour packages" className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-black shadow-sm transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div ref={sliderRef} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-6 [scrollbar-width:thin] sm:gap-6" aria-label="Popular tour packages">
+          {packages.map((pkg, index) => (
+            <motion.article
+              key={pkg.title}
+              data-package-card
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.07 }}
+              className="group w-[86vw] max-w-[370px] flex-none snap-start overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg transition-shadow hover:shadow-2xl sm:w-[min(46vw,370px)] lg:w-[calc((100%-3rem)/3)]"
             >
-              <Image
-                src={imageErrors[currentSlide] ? '/images/gallery/travel_image.jpeg' : packages[currentSlide].imgUrl}
-                alt={packages[currentSlide].title}
-                fill
-                className="object-cover"
-                sizes="100vw"
-                onError={() => handleImageError(currentSlide)}
-              />
-              
-              {/* Gradient Overlay - Black & White */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-              
-              {/* Content */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="inline-flex items-center gap-1 bg-gray-500 text-black px-3 py-1 rounded-full text-xs font-bold mb-3">
-                  <Star className="h-3 w-3 fill-current" />
+              <div className="relative h-52 overflow-hidden sm:h-60">
+                <Image
+                  src={imageErrors[index] ? '/images/gallery/travel_image.jpeg' : pkg.imgUrl}
+                  alt={pkg.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 33vw"
+                  onError={() => handleImageError(index)}
+                />
+                <div className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-black/80 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
+                  <Star className="h-3 w-3 fill-current text-yellow-300" />
                   BESTSELLER
                 </div>
-                
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
-                    <Star className="h-4 w-4 text-gray-400 fill-current" />
-                    <span className="text-white font-bold">{packages[currentSlide].rating}</span>
-                  </div>
-                  <div className="bg-black text-white px-4 py-2 rounded-lg font-bold text-lg">
-                    {packages[currentSlide].price}
-                  </div>
+                <div className="absolute right-4 top-4 rounded-lg bg-black px-3 py-2 text-sm font-bold text-white sm:px-4">
+                  {pkg.price}
                 </div>
-                
-                <h3 className="text-2xl font-bold text-white mb-2">{packages[currentSlide].title}</h3>
-                <p className="text-white/90 mb-3">{packages[currentSlide].description}</p>
-                
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-white" />
-                    <span className="text-white text-sm">{packages[currentSlide].duration}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 text-white" />
-                    <span className="text-white text-sm">{packages[currentSlide].passengers}</span>
-                  </div>
+              </div>
+
+              <div className="flex h-[340px] flex-col p-5 sm:p-6">
+                <div className="mb-2 flex items-start justify-between gap-2">
+                  <h3 className="text-lg font-bold text-black sm:text-xl">{pkg.title}</h3>
+                  <span className="flex shrink-0 items-center gap-1 rounded-lg bg-gray-100 px-2 py-1 text-sm font-bold text-black">
+                    <Star className="h-4 w-4 fill-current text-yellow-500" />{pkg.rating}
+                  </span>
                 </div>
-                
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {packages[currentSlide].features.map((feature, idx) => (
-                    <span key={idx} className="px-3 py-1 bg-black/60 backdrop-blur-sm text-white rounded-full text-xs border border-white/20">
-                      {feature}
-                    </span>
+                <p className="mb-4 min-h-10 text-sm text-gray-600">{pkg.description}</p>
+                <div className="mb-4 grid grid-cols-2 gap-3 text-sm text-gray-700">
+                  <span className="flex items-center gap-2"><Clock className="h-4 w-4 shrink-0 text-black" />{pkg.duration}</span>
+                  <span className="flex items-center gap-2"><Users className="h-4 w-4 shrink-0 text-black" />{pkg.passengers}</span>
+                  <span className="flex items-center gap-2"><Car className="h-4 w-4 shrink-0 text-black" />{pkg.vehicle}</span>
+                  <span className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-black" />{pkg.locations.length} Stops</span>
+                </div>
+                <div className="mb-4 flex min-h-14 flex-wrap content-start gap-2">
+                  {pkg.features.map((feature) => (
+                    <span key={feature} className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs font-medium text-black">{feature}</span>
                   ))}
                 </div>
-                
-                <button className="w-full bg-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors">
+                <button type="button" className="mt-auto w-full rounded-lg bg-black py-3 font-bold text-white transition-colors hover:bg-gray-800">
                   Book This Package
                 </button>
               </div>
-            </motion.div>
-          </div>
-
-          {/* Navigation Arrows */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/80 backdrop-blur-sm w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-black transition-colors border border-white/20"
-          >
-            <ChevronLeft className="w-5 h-5 text-white" />
-          </button>
-          
-          <button
-            onClick={nextSlide}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/80 backdrop-blur-sm w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-black transition-colors border border-white/20"
-          >
-            <ChevronRight className="w-5 h-5 text-white" />
-          </button>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center gap-2 mt-6">
-            {packages.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  index === currentSlide ? 'bg-black w-6' : 'bg-gray-300 hover:bg-gray-400'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop Layout */}
-        <div className="hidden lg:block">
-          <div className="flex justify-center">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl">
-              {packages.map((pkg, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ y: -10 }}
-                  className="group cursor-pointer"
-                >
-                  <div className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-200 hover:border-black relative h-full">
-                    {/* Bestseller Badge */}
-                    {pkg.bestseller && (
-                      <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1 bg-gray-500 text-black px-3 py-1.5 rounded-full text-xs font-bold">
-                        <Star className="h-3 w-3 fill-current" />
-                        BESTSELLER
-                      </div>
-                    )}
-
-                    {/* Image Container */}
-                    <div className="relative h-64 overflow-hidden">
-                      <Image
-                        src={imageErrors[index] ? '/images/gallery/travel_image.jpeg' : pkg.imgUrl}
-                        alt={pkg.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        onError={() => handleImageError(index)}
-                      />
-                      
-                      {/* Price Badge */}
-                      <div className="absolute top-4 right-4 bg-black text-white px-4 py-2 rounded-lg font-bold text-lg shadow-lg">
-                        {pkg.price}
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-6 flex flex-col h-[calc(100%-16rem)]">
-                      <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-xl font-bold text-black group-hover:text-gray-700 transition-colors">
-                          {pkg.title}
-                        </h3>
-                        <div className="flex items-center gap-1 bg-gray-100 px-2 py-1 rounded-lg">
-                          <Star className="h-4 w-4 text-gray-500 fill-current" />
-                          <span className="font-bold text-black">{pkg.rating}</span>
-                        </div>
-                      </div>
-
-                      <p className="text-gray-600 mb-4 text-sm flex-grow">
-                        {pkg.description}
-                      </p>
-
-                      {/* Features */}
-                      <div className="grid grid-cols-2 gap-3 mb-6">
-                        <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-black" />
-                          <span className="text-sm text-gray-700">{pkg.duration}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Users className="h-4 w-4 text-black" />
-                          <span className="text-sm text-gray-700">{pkg.passengers}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Car className="h-4 w-4 text-black" />
-                          <span className="text-sm text-gray-700">{pkg.vehicle}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4 text-black" />
-                          <span className="text-sm text-gray-700">{pkg.locations.length} Stops</span>
-                        </div>
-                      </div>
-
-                      {/* Features Tags */}
-                      <div className="mb-6">
-                        <div className="flex flex-wrap gap-2">
-                          {pkg.features.map((feature, idx) => (
-                            <span 
-                              key={idx} 
-                              className="px-3 py-1 bg-gray-100 text-black rounded-full text-xs font-medium border border-gray-200"
-                            >
-                              {feature}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Action Button */}
-                      <button className="mt-auto w-full bg-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 group-hover:shadow-lg">
-                        Book This Package
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>
