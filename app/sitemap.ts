@@ -20,7 +20,11 @@ const pages = [
   { path: '/cancellation-policy', priority: 0.5, changefreq: 'monthly' },
   { path: '/refund-policy', priority: 0.5, changefreq: 'monthly' },
   { path: '/terms', priority: 0.5, changefreq: 'monthly' },
-]
+] satisfies Array<{
+  path: string
+  priority: number
+  changefreq: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
+}>
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
@@ -28,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map((page) => ({
     url: `${baseUrl}${page.path}`,
     lastModified,
-    changeFrequency: page.changefreq as any,
+    changeFrequency: page.changefreq,
     priority: page.priority,
   }))
 }
