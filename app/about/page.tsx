@@ -202,7 +202,7 @@ export default function AboutPage() {
               <div className="pt-3 sm:pt-4 border-t border-gray-200">
                 <p className="font-semibold text-black">Founder:</p>
                 <p className="text-gray-600 text-sm sm:text-base">
-                  Chandan - Founder & CEO<br />
+                  Chandan - Founder & CEO...<br />
                   <a href="tel:+919591762419" className="text-black hover:underline">+91 95917 62419</a> | 
                   <a href="mailto:chandan.govindraj76@gmail.com" className="text-black hover:underline ml-1">chandan.govindraj76@gmail.com</a>
                 </p>
