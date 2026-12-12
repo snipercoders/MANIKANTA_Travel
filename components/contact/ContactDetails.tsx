@@ -17,7 +17,7 @@ export default function ContactDetails() {
         <div>
           <div className="flex items-center space-x-3 mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-gray-500 to-gray-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-              <span className="text-lg sm:text-xl text-white">ðŸ¢</span>
+              <span className="text-lg sm:text-xl text-white">🏢</span>
             </div>
             <div>
               <h3 className="font-bold text-base sm:text-lg text-gray-900">Headquarters</h3>
@@ -40,7 +40,7 @@ export default function ContactDetails() {
         <div>
           <div className="flex items-center space-x-3 mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-gray-500 to-gray-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-              <span className="text-lg sm:text-xl text-white">ðŸ‘‘</span>
+              <span className="text-lg sm:text-xl text-white">👑</span>
             </div>
             <div>
               <h3 className="font-bold text-base sm:text-lg text-gray-900">Leadership</h3>
@@ -68,7 +68,7 @@ export default function ContactDetails() {
         <div>
           <div className="flex items-center space-x-3 mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-gray-500 to-gray-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-              <span className="text-lg sm:text-xl text-white">âœ‰ï¸</span>
+              <span className="text-lg sm:text-xl text-white">✉️</span>
             </div>
             <div>
               <h3 className="font-bold text-base sm:text-lg text-gray-900">Email & Hours</h3>
@@ -93,7 +93,7 @@ export default function ContactDetails() {
       <div className="mt-6 sm:mt-8 bg-gradient-to-r from-gray-50 to-gray-50 rounded-lg sm:rounded-xl p-4 sm:p-6 border border-gray-200">
         <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
           <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-r from-gray-500 to-gray-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-            <span className="text-xl sm:text-2xl text-white">ðŸ¢</span>
+            <span className="text-xl sm:text-2xl text-white">🏢</span>
           </div>
           <div className="flex-1">
             <h3 className="font-bold text-lg sm:text-xl text-gray-900 mb-2">Business Information</h3>
@@ -130,7 +130,7 @@ export default function ContactDetails() {
             rel="noopener noreferrer"
             className="px-4 sm:px-6 py-3 bg-gradient-to-r from-gray-500 to-gray-700 text-white font-bold rounded-lg sm:rounded-xl hover:from-gray-700 hover:to-black transition-all duration-300 flex items-center space-x-2 shadow-lg text-sm sm:text-base whitespace-nowrap"
           >
-            <span>ðŸ’¬</span>
+            <span>💬</span>
             <span>Message on WhatsApp</span>
           </a>
         </div>

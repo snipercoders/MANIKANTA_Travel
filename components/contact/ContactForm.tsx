@@ -268,7 +268,7 @@
 //             <div className="flex items-start space-x-3 sm:space-x-4">
 //               <div className="flex-shrink-0">
 //                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-red-500 to-amber-500 rounded-lg flex items-center justify-center">
-//                   <span className="text-lg sm:text-xl text-white">ðŸ¢</span>
+//                   <span className="text-lg sm:text-xl text-white">\U0001f3e2</span>
 //                 </div>
 //               </div>
 //               <div className="flex-1">
@@ -290,7 +290,7 @@
 //             <div className="flex items-start space-x-3 sm:space-x-4">
 //               <div className="flex-shrink-0">
 //                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-red-500 to-amber-500 rounded-lg flex items-center justify-center">
-//                   <span className="text-lg sm:text-xl text-white">ðŸ“ž</span>
+//                   <span className="text-lg sm:text-xl text-white">\U0001f4de</span>
 //                 </div>
 //               </div>
 //               <div className="flex-1">
@@ -328,7 +328,7 @@
 //             rel="noopener noreferrer"
 //             className="px-4 sm:px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold rounded-lg sm:rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 flex items-center space-x-2 shadow-lg text-sm sm:text-base whitespace-nowrap"
 //           >
-//             <span>ðŸ’¬</span>
+//             <span>\U0001f4ac</span>
 //             <span>Message on WhatsApp</span>
 //           </a>
 //         </div>
@@ -371,45 +371,36 @@ export default function ContactForm() {
       // Format the WhatsApp number with country code (India = 91)
       const whatsappNumber = '919591762419'; // Added country code 91
       
-      // Format the message with proper spacing and line breaks
-      const message = 
-        `*ðŸ¢ NEW BOOKING REQUEST - SRI MANIKANTA TOURS & TRAVELS*%0A%0A` +
-        `ðŸ“‹ *CONTACT DETAILS*%0A` +
-        `â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”%0A` +
-        `ðŸ‘¤ *Name:* ${formData.name || 'Not provided'}%0A` +
-        `ðŸ“§ *Email:* ${formData.email || 'Not provided'}%0A` +
-        `ðŸ“± *Mobile:* ${formData.mobile || 'Not provided'}%0A%0A` +
-        
-        `ðŸš— *BOOKING DETAILS*%0A` +
-        `â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”%0A` +
-        `ðŸŽ« *Type:* ${formData.type}%0A` +
-        `ðŸ“ *From:* ${formData.from || 'Not specified'}%0A` +
-        `ðŸŽ¯ *To:* ${formData.to || 'Not specified'}%0A` +
-        `ðŸ’º *No. of Seats:* ${formData.seats || 'Not specified'}%0A` +
-        `ðŸšŒ *Vehicle Type:* ${formData.vehicleType}%0A%0A` +
-        
-        `ðŸ“ *MESSAGE*%0A` +
-        `â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”%0A` +
-        `${formData.message || 'No additional message'}%0A%0A` +
-        
-        `â° *TIMESTAMP:* ${new Date().toLocaleString('en-IN', { 
-          timeZone: 'Asia/Kolkata',
-          dateStyle: 'medium',
-          timeStyle: 'short' 
-        })}%0A` +
-        `ðŸŒ *SOURCE:* Sri Manikanta Tours & Travels Website%0A%0A` +
-        
-        `ðŸ“ž *FOR QUICK RESPONSE:*%0A` +
-        `WhatsApp: https://wa.me/${formData.mobile.replace(/\D/g, '')}%0A`;
-      
-      // Create WhatsApp URL
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+      // Include every submitted field and encode the complete message for WhatsApp.
+      const message = [
+        `*🏢 NEW BOOKING REQUEST - SRI MANIKANTA TOURS & TRAVELS*`,
+        '',
+        `*CONTACT DETAILS*`,
+        `Name: ${formData.name.trim()}`,
+        `Email: ${formData.email.trim()}`,
+        `Mobile: ${formData.mobile.trim()}`,
+        '',
+        `*BOOKING DETAILS*`,
+        `Type: ${formData.type}`,
+        `From: ${formData.from.trim() || 'Not specified'}`,
+        `To: ${formData.to.trim() || 'Not specified'}`,
+        `No. of Seats: ${formData.seats || 'Not specified'}`,
+        `Vehicle Type: ${formData.vehicleType}`,
+        '',
+        `*MESSAGE*`,
+        formData.message.trim(),
+        '',
+        `Timestamp: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}`,
+        `Source: Sri Manikanta Tours & Travels Website`,
+      ].join('\n');
+
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       
       // Open WhatsApp in a new tab
       window.open(whatsappUrl, '_blank');
       
       // Show success message
-      alert('âœ… Opening WhatsApp to send your booking request...\n\nPlease check your WhatsApp and send the message!');
+      alert('✅ Opening WhatsApp to send your booking request...\n\nPlease check your WhatsApp and send the message!');
       
       // Reset form after 1 second
       setTimeout(() => {
@@ -429,7 +420,7 @@ export default function ContactForm() {
       
     } catch (error) {
       console.error('Error submitting form:', error);
-      alert('âŒ There was an error. Please try again or contact us directly at +91 95917 62419');
+      alert('❌ There was an error. Please try again or contact us directly at +91 95917 62419');
       setIsSubmitting(false);
     }
   };
@@ -472,7 +463,7 @@ export default function ContactForm() {
           <div className="flex">
             <div className="flex-shrink-0">
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-gray-500 to-black rounded-l-lg flex items-center justify-center">
-                <span className="text-white text-lg sm:text-xl font-bold">ðŸ‘¤</span>
+                <span className="text-white text-lg sm:text-xl font-bold">👤</span>
               </div>
             </div>
             <input
@@ -660,14 +651,14 @@ export default function ContactForm() {
               </>
             ) : (
               <>
-                <span>ðŸ“±</span>
+                <span>📱</span>
                 <span>Submit Booking Request to WhatsApp</span>
               </>
             )}
           </button>
           
           <p className="text-xs sm:text-sm text-gray-500 mt-3 text-center">
-            âœ¨ All data will be sent directly to WhatsApp number: +91 95917 62419
+            ✨ All data will be sent directly to WhatsApp number: +91 95917 62419
           </p>
         </div>
       </form>
@@ -682,7 +673,7 @@ export default function ContactForm() {
             <div className="flex items-start space-x-3 sm:space-x-4">
               <div className="flex-shrink-0">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-gray-500 to-gray-500 rounded-lg flex items-center justify-center">
-                  <span className="text-lg sm:text-xl text-white">ðŸ¢</span>
+                  <span className="text-lg sm:text-xl text-white">🏢</span>
                 </div>
               </div>
               <div className="flex-1">
@@ -704,7 +695,7 @@ export default function ContactForm() {
             <div className="flex items-start space-x-3 sm:space-x-4">
               <div className="flex-shrink-0">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-r from-gray-500 to-gray-500 rounded-lg flex items-center justify-center">
-                  <span className="text-lg sm:text-xl text-white">ðŸ“ž</span>
+                  <span className="text-lg sm:text-xl text-white">📞</span>
                 </div>
               </div>
               <div className="flex-1">
@@ -742,7 +733,7 @@ export default function ContactForm() {
             rel="noopener noreferrer"
             className="px-4 sm:px-6 py-3 bg-gradient-to-r from-gray-500 to-gray-700 text-white font-bold rounded-lg sm:rounded-xl hover:from-gray-700 hover:to-black transition-all duration-300 flex items-center space-x-2 shadow-lg text-sm sm:text-base whitespace-nowrap"
           >
-            <span>ðŸ’¬</span>
+            <span>💬</span>
             <span>Message on WhatsApp</span>
           </a>
         </div>

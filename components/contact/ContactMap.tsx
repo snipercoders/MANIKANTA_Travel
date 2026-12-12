@@ -19,7 +19,7 @@ export default function ContactMap() {
         {/* Business Badge */}
         <div className="bg-white p-3 rounded-lg border border-gray-200 mb-4 sm:mb-6">
           <p className="text-black text-sm sm:text-base font-medium">
-            <span className="font-bold">ðŸ“ Office Address:</span> Agara, Kanakapura Main Road, Bangalore â€“ 560082
+            <span className="font-bold">📍 Office Address:</span> Agara, Kanakapura Main Road, Bangalore – 560082
           </p>
           <p className="text-xs sm:text-sm text-gray-600 mt-1">
             Managed by Founder: <span className="font-semibold">Ashok R</span>
@@ -32,7 +32,7 @@ export default function ContactMap() {
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
             <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white rounded-full flex items-center justify-center shadow-lg mx-auto mb-3 sm:mb-4">
-              <span className="text-xl sm:text-2xl">ðŸ“</span>
+              <span className="text-xl sm:text-2xl">📍</span>
             </div>
             <p className="font-medium text-gray-900 text-sm sm:text-base">Agara Office, Bangalore</p>
             <p className="text-xs sm:text-sm text-gray-600 mt-1">Kanakapura Main Road</p>
@@ -56,11 +56,11 @@ export default function ContactMap() {
           <div className="bg-white p-3 sm:p-4 rounded-lg sm:rounded-xl border border-gray-200">
             <p className="text-black text-sm sm:text-base leading-relaxed">
               Agara, Kanakapura Main Road<br />
-              Bangalore â€“ 560082<br />
+              Bangalore – 560082<br />
               Karnataka, India
             </p>
             <div className="flex items-center gap-2 mt-2 sm:mt-3">
-              <span className="text-gray-500 text-sm sm:text-base">ðŸ‘‘</span>
+              <span className="text-gray-500 text-sm sm:text-base">👑</span>
               <p className="text-xs sm:text-sm text-gray-600">Managed by Founder: Ashok R</p>
             </div>
           </div>
@@ -69,17 +69,17 @@ export default function ContactMap() {
         <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
           <div>
             <p className="text-xs sm:text-sm text-gray-500">Latitude</p>
-            <p className="font-medium text-gray-900 text-sm sm:text-base">12.91Â° N</p>
+            <p className="font-medium text-gray-900 text-sm sm:text-base">12.91° N</p>
           </div>
           <div>
             <p className="text-xs sm:text-sm text-gray-500">Longitude</p>
-            <p className="font-medium text-gray-900 text-sm sm:text-base">77.58Â° E</p>
+            <p className="font-medium text-gray-900 text-sm sm:text-base">77.58° E</p>
           </div>
         </div>
         
         <div className="mt-4 sm:mt-6">
           <button className="w-full py-2.5 sm:py-3 bg-gradient-to-r from-black to-gray-900 text-white font-medium rounded-lg sm:rounded-xl hover:from-black hover:to-gray-800 transition-all duration-300 flex items-center justify-center space-x-2 text-sm sm:text-base">
-            <span>ðŸ—ºï¸</span>
+            <span>🗺️</span>
             <span>Get Directions on Google Maps</span>
           </button>
         </div>
